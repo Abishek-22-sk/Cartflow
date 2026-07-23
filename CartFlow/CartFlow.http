@@ -1,0 +1,6 @@
+@CartFlow_HostAddress = http://localhost:5186
+
+GET {{CartFlow_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
