@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using CartFlow.Enums;
 
 namespace CartFlow.Model
@@ -16,12 +17,17 @@ namespace CartFlow.Model
 
         public string PhoneNumber { get; set; }
 
+        public string PassWord { get; set; }
+
         public bool IsDeleted { get; set; }
 
-        public PredefinedUserTypes UsertTypes { get; set; }
+        public long PredefinedUserTypeId { get; set; }
+
+        [ForeignKey("PredefinedUserTypeId")]
+        public EnumTypeModel PredefinedUserTypes { get; set; }
 
         public bool IsActive { get; set; }
-
+            
         public DateTime? CreatedDate { get; set; }
     }
 }

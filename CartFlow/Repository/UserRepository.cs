@@ -18,6 +18,13 @@ namespace CartFlow.Repository
             return userModel;
         }
 
+        public async Task<UserModel> UpdateUserAsync(UserModel userModel)
+        {
+             _context.User.Update(userModel);
+            var result = await _context.SaveChangesAsync();
+            return userModel;
+        }
+
         public async Task<UserModel> GetUserByIdAsync(long userId)
         {
             return await _context.User.FirstOrDefaultAsync(x =>x.UserId == userId && x.IsDeleted == false && x.IsActive == true);

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CartFlow")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+88912c17447823ed82b108aab90962ff6bc2db00")]
 [assembly: System.Reflection.AssemblyProductAttribute("CartFlow")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CartFlow")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

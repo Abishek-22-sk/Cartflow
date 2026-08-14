@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
-import { UserComponent } from './user/user';
+import { CreateUser } from './Component/create-user/create-user';
 
 export const routes: Routes = [
-  { path: 'user', component: UserComponent },
-  { path: '', redirectTo: 'user', pathMatch: 'full' }
+    {path:'create-user',component:CreateUser},
+    {path:'',redirectTo: 'create-user',pathMatch :'full'}
 ];
