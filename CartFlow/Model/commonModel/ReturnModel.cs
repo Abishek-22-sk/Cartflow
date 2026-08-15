@@ -4,6 +4,8 @@
     {
         public string Message { get; set; }
 
+        public Exception Exception { get; set; }
+
         public T Value { get; set; }
     }
 }

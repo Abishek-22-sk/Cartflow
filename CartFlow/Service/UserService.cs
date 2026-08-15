@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 using CartFlow.Model.ErrorReturnModel;
 using CartFlow.Repository;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.AspNetCore.Identity;
 
 namespace CartFlow.Service
 {
@@ -40,7 +41,11 @@ namespace CartFlow.Service
                 try
                 {
                     user.CreatedDate = DateTime.UtcNow;
-
+                    if(!user.PassWord.IsNullOrEmpty())
+                    {
+                        return new ReturnModel<UserModel> { Message = "Password Shouldn't be empty" };
+                    }
+                    user.PassWord = PasswordHasing(user.PassWord);
                     var item = await userRepository.CreateUserAsync(user);
                     if (item == null)
                     {
@@ -54,7 +59,7 @@ namespace CartFlow.Service
                 {
 
                     await transaction.RollbackAsync();
-                    return new ReturnModel<UserModel> { Message = "Error creating user" };
+                    return new ReturnModel<UserModel> {Exception = ex, Message = "Error creating user" };
                 }
             }
         }
@@ -93,7 +98,7 @@ namespace CartFlow.Service
                 {
 
                     await transaction.RollbackAsync();
-                    return new ReturnModel<UserModel> { Message = "Error updating user" };
+                    return new ReturnModel<UserModel> {Exception = ex, Message = "Error updating user" };
                 }
             }
         }
@@ -115,7 +120,7 @@ namespace CartFlow.Service
                     return new ReturnModel<UserModel> { Message = "userId shouldn't be empty" };
                 }
             }
-            if (!user.Email.IsNullOrEmpty())
+            if (user.Email == null)
             {
                 return new ReturnModel<UserModel> { Message = "Email Shouldn't be empty" };
             }
@@ -125,7 +130,7 @@ namespace CartFlow.Service
                 return new ReturnModel<UserModel> { Message = "Invalid email format" };
             }
 
-            if (!user.FirstName.IsNullOrEmpty())
+            if (user.FirstName == null)
             {
                 return new ReturnModel<UserModel> { Message = "User First name Shouldn't be empty" };
             }
@@ -150,8 +155,18 @@ namespace CartFlow.Service
             }
             catch (Exception ex)
             {
-                return new ReturnModel<UserModel> { Message = "Error retrieving user" };
+                return new ReturnModel<UserModel> { Exception = ex, Message = "Error retrieving user" };
             }
         }
+
+        #region Helper methods
+
+        public static string PasswordHasing(string password)
+        {
+            var hasher = new PasswordHasher<string>();
+            var result = hasher.HashPassword(null, password);
+            return result;
+        }
+        #endregion
     }
 }

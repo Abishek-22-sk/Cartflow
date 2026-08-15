@@ -1,4 +1,5 @@
 using CartFlow;
+using CartFlow.Model.commonModel;
 using CartFlow.Repository;
 using CartFlow.Service;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -29,7 +30,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).
     ValidateIssuer = true,
     ValidateAudience = true,
     ValidateLifetime = true,
-
+    ValidateIssuerSigningKey = true,
     ValidIssuer = jwtSettings["Issuer"],
     ValidAudience = jwtSettings["Audience"],
     IssuerSigningKey = new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(jwtSettings["Key"]))
@@ -37,6 +38,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).
 
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<UserRepository>();
+builder.Services.AddScoped<CommonRegex>();
+builder.Services.AddScoped<AuthService>();
 
 var app = builder.Build();
 
@@ -44,9 +47,10 @@ var app = builder.Build();
     app.UseSwaggerUI();
 
 app.UseHttpsRedirection();
-builder.Services.AddAuthentication();
+
 app.UseCors("AllowAngular");
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

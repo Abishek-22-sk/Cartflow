@@ -13,6 +13,7 @@ export class CreateUser {
   user : User ={
     firstName : "", 
     lastName :"", 
+    PassWord : "",
     email : "", 
     phonenumber : 0,
     predefinedUserTypeId : 0,

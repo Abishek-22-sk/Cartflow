@@ -11,8 +11,6 @@ namespace CartFlow.Model
 
         public string CategoryName { get; set; }
 
-        public long ProductId { get; set; }
-
         public ICollection<ProductModel> Products { get; set; }
     }
 }

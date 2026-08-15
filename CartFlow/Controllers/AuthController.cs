@@ -1,5 +1,7 @@
 ﻿using CartFlow.Model;
 using CartFlow.Service;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CartFlow.Controllers
@@ -8,18 +10,26 @@ namespace CartFlow.Controllers
     [Route("api/controller")]
     public class AuthController: ControllerBase
     {
-        private readonly IConfiguration configuration;
         private readonly AuthService authService;
 
-        public AuthController(IConfiguration configuration, AuthService authService)
+        public AuthController(AuthService authService)
         {
-            this.configuration = configuration;
             this.authService = authService;
         }
 
-        //public Task<ActionResult<Login>> Login(Login model)
-        //{
-        //    authService.
-        //}
+        [Route("Login")]
+        [AllowAnonymous]
+        [HttpPost]
+        public async Task<ActionResult<Login>> Login(Login model)
+        {
+            var result = await authService.LoginAsync(model);
+
+            if (result.Value is null)
+            {
+                return Unauthorized(result);
+            }
+
+            return Ok(result.Value);
+        }
     }
 }

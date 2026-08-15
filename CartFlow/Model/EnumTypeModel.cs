@@ -7,7 +7,7 @@ namespace CartFlow.Model
         [Key]
         public long EnumTypeId { get; set; }
 
-        public string? Description { get; set; }
+        public string Description { get; set; }
 
         public string EnumTypeName { get; set; }
 

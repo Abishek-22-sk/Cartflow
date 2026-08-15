@@ -29,5 +29,10 @@ namespace CartFlow.Repository
         {
             return await _context.User.FirstOrDefaultAsync(x =>x.UserId == userId && x.IsDeleted == false && x.IsActive == true);
         }
+
+        public async Task<UserModel> GetUserByEmailAsync(string email)
+        {
+            return await _context.User.FirstOrDefaultAsync(x =>x.Email == email && x.IsDeleted == false && x.IsActive == true);
+        }
     }
 }

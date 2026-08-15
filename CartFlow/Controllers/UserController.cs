@@ -1,5 +1,6 @@
 ﻿using CartFlow.Model;
 using CartFlow.Service;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CartFlow.Controllers
@@ -18,7 +19,10 @@ namespace CartFlow.Controllers
         [HttpPost]
         public async Task<ActionResult<UserModel>> CreateUser(UserModel user)
         {
-            await userService.CreateUserAsync(user);
+           var result = await userService.CreateUserAsync(user);
+
+            if (result.Value is null)
+                return Unauthorized(result);
             return Ok(user);
         }
 
@@ -26,7 +30,10 @@ namespace CartFlow.Controllers
         [HttpPost]
         public async Task<ActionResult<UserModel>> UpdateUser(UserModel user)
         {
-            await userService.UpdateUserAsync(user);
+            var result = await userService.UpdateUserAsync(user);
+
+            if (result.Value is null)
+                return Unauthorized(result);
             return Ok(user);
         }
 

@@ -16,6 +16,7 @@ export class CommonService{
         .set('UserId', (user.userId ?? 0).toString())
         .set('FirstName' ,(user.firstName))
         .set('lastName', (user.lastName))
+        .set('PassWord',(user.PassWord))
         .set('Email',(user.email))
         .set('PhoneNumber',(user.phonenumber))
         .set('PredefinedUserTypeId',(user.predefinedUserTypeId))

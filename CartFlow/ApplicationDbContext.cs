@@ -29,38 +29,9 @@ namespace CartFlow
             modelBuilder.Entity<EnumTypeModel>()
                 .Property(e => e.EnumTypeId)
                 .ValueGeneratedNever();
-
-            modelBuilder.Entity<EnumGroupTypeModel>().HasData(
-                new EnumGroupTypeModel
-                {
-                    EnumGroupTypeId = 1,
-                    EnumGroupTypeName = "UserType"
-                }
-            );
-
-            modelBuilder.Entity<EnumTypeModel>().HasData(
-                new EnumTypeModel
-                {
-                    EnumTypeId = (long)PredefinedUserTypes.Admin,
-                    EnumGroupTypeId = 1,
-                    EnumTypeName = "Admin",
-                    Description = "Full system access"
-                },
-                new EnumTypeModel
-                {
-                    EnumTypeId = (long)PredefinedUserTypes.Customer,
-                    EnumGroupTypeId = 1,
-                    EnumTypeName = "Customer",
-                    Description = "Default user type"
-                },
-                new EnumTypeModel
-                {
-                    EnumTypeId = (long)PredefinedUserTypes.Vendor,
-                    EnumGroupTypeId = 1,
-                    EnumTypeName = "Vendor",
-                    Description = "Can list and sell products"
-                }
-            );
+            modelBuilder.Entity<EnumGroupTypeModel>().HasData(Mig_Data.GetEnumGroupTypes());
+            modelBuilder.Entity<EnumTypeModel>().HasData(Mig_Data.GetEnumTypes());
+            modelBuilder.Entity<UserModel>().HasData(Mig_Data.GetUsers());
         }
     }
 }

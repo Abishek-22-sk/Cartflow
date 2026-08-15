@@ -33,6 +33,11 @@
         "IsRequired": false
       },
       {
+        "Name": "PassWord",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
         "Name": "IsDeleted",
         "Type": "System.Boolean",
         "IsRequired": false
@@ -111,6 +116,138 @@
       {
         "Name": "userId",
         "Type": "System.Int64",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "CartFlow.Model.UserModel",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CartFlow.Controllers.AuthController",
+    "Method": "Login",
+    "RelativePath": "api/controller/Login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "CartFlow.Model.Login",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "CartFlow.Model.Login",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CartFlow.Controllers.UserController",
+    "Method": "UpdateUser",
+    "RelativePath": "api/Controller/UpdateUser",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "UserId",
+        "Type": "System.Int64",
+        "IsRequired": false
+      },
+      {
+        "Name": "FirstName",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "LastName",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Email",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "PhoneNumber",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "PassWord",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "IsDeleted",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      },
+      {
+        "Name": "PredefinedUserTypeId",
+        "Type": "System.Int64",
+        "IsRequired": false
+      },
+      {
+        "Name": "PredefinedUserTypes.EnumTypeId",
+        "Type": "System.Int64",
+        "IsRequired": false
+      },
+      {
+        "Name": "PredefinedUserTypes.Description",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "PredefinedUserTypes.EnumTypeName",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "PredefinedUserTypes.EnumGroupTypeId",
+        "Type": "System.Int64",
+        "IsRequired": false
+      },
+      {
+        "Name": "PredefinedUserTypes.EnumGroupType.EnumGroupTypeId",
+        "Type": "System.Int64",
+        "IsRequired": false
+      },
+      {
+        "Name": "PredefinedUserTypes.EnumGroupType.EnumGroupTypeName",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "PredefinedUserTypes.EnumGroupType.EnumTypes",
+        "Type": "System.Collections.Generic.ICollection\u00601[[CartFlow.Model.EnumTypeModel, CartFlow, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "IsActive",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      },
+      {
+        "Name": "CreatedDate",
+        "Type": "System.Nullable\u00601[[System.DateTime, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
         "IsRequired": false
       }
     ],
