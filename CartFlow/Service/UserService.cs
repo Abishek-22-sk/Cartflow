@@ -96,7 +96,6 @@ namespace CartFlow.Service
                 }
                 catch (Exception ex)
                 {
-
                     await transaction.RollbackAsync();
                     return new ReturnModel<UserModel> {Exception = ex, Message = "Error updating user" };
                 }

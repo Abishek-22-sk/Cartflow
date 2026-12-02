@@ -1,13 +1,132 @@
-<form (ngSubmit)="onSub()">
-  <input [(ngModel)]="user.firstName" name="firstName" placeholder="First Name" required />
-  <input [(ngModel)]="user.lastName" name="lastName" placeholder="Last Name" required />
-  <input [(ngModel)]="user.email" name="email" placeholder="Email" required />
-  <input [(ngModel)]="user.phonenumber" name ="phonenumber" placeholder="phonenumber" required/>
-    <input [(ngModel)]="user.PassWord" name ="PassWord" placeholder="Password" required/>
-<select [(ngModel)]="user.predefinedUserTypeId" name="predefinedUserTypeId" aria-placeholder="UserType">
-  <option [value]="1">Admin</option>
-  <option [value]="2">Manager</option>
-  <option [value]="3">Vendor</option>
-</select>
-  <button type="submit">Create User</button>
-</form>
+<div class="create-user-page">
+  <div class="form-card">
+
+    <div class="form-header">
+      <h2>Create User</h2>
+      <p>Add a new user to the system</p>
+    </div>
+
+    <form (ngSubmit)="onSub()" #userForm="ngForm">
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="firstName">
+            First Name <span>*</span>
+          </label>
+
+          <input
+            id="firstName"
+            type="text"
+            [(ngModel)]="user.firstName"
+            name="firstName"
+            placeholder="Enter first name"
+            required
+          />
+        </div>
+
+        <!-- Last Name -->
+        <div class="form-group">
+          <label for="lastName">
+            Last Name <span>*</span>
+          </label>
+
+          <input
+            id="lastName"
+            type="text"
+            [(ngModel)]="user.lastName"
+            name="lastName"
+            placeholder="Enter last name"
+            required
+          />
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">
+            Email <span>*</span>
+          </label>
+
+          <input
+            id="email"
+            type="email"
+            [(ngModel)]="user.email"
+            name="email"
+            placeholder="Enter email address"
+            required
+          />
+        </div>
+
+        <!-- Phone Number -->
+        <div class="form-group">
+          <label for="phoneNumber">
+            Phone Number <span>*</span>
+          </label>
+
+          <input
+            id="phoneNumber"
+            type="tel"
+            [(ngModel)]="user.phonenumber"
+            name="phonenumber"
+            placeholder="Enter phone number"
+            required
+          />
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password">
+            Password <span>*</span>
+          </label>
+
+          <input
+            id="password"
+            type="password"
+            [(ngModel)]="user.PassWord"
+            name="PassWord"
+            placeholder="Enter password"
+            required
+          />
+        </div>
+
+        <!-- User Type -->
+        <div class="form-group">
+          <label for="userType">
+            User Type <span>*</span>
+          </label>
+
+          <select
+            id="userType"
+            [(ngModel)]="user.predefinedUserTypeId"
+            name="predefinedUserTypeId"
+            required
+          >
+            <option value="" disabled>Select user type</option>
+            <option [value]="1">Admin</option>
+            <option [value]="2">Manager</option>
+            <option [value]="3">Vendor</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- Buttons -->
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn btn-cancel"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="userForm.invalid"
+        >
+          Create User
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

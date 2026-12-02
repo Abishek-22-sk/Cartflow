@@ -2,6 +2,7 @@ import { HttpClient, HttpParams } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { User } from "../model/user";
 import { Observable } from "rxjs";
+import { LoginUser } from "../model/loginuser";
 
 @Injectable({
     providedIn :'root'
@@ -22,4 +23,13 @@ export class CommonService{
         .set('PredefinedUserTypeId',(user.predefinedUserTypeId))
         return this.http.post(`${this.apiUrl}/CreateUser`, null, { params });    
     }
+
+LoginUser(login: LoginUser): Observable<any> {
+    let params = new HttpParams()
+        .set('email', login.email)
+        .set('password', login.password);
+
+    return this.http.get(`${this.apiUrl}/Login`, { params });
 }
+}
+
