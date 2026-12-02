@@ -40,6 +40,7 @@ builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<UserRepository>();
 builder.Services.AddScoped<CommonRegex>();
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddHttpClient<GoogleDriveStoreService>();
 
 var app = builder.Build();
 
