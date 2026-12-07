@@ -3,12 +3,13 @@ import { Injectable } from "@angular/core";
 import { User } from "../model/user";
 import { Observable } from "rxjs";
 import { LoginUser } from "../model/loginuser";
+import { environment } from "../../environments/environment";
 
 @Injectable({
     providedIn :'root'
 })
 export class CommonService{
-    private apiUrl = 'https://localhost:7283/api/Controller';
+    private apiUrl = `${environment.apiURL}/api/controller`;
 
     constructor(private http : HttpClient){}
 
@@ -25,11 +26,7 @@ export class CommonService{
     }
 
 LoginUser(login: LoginUser): Observable<any> {
-    let params = new HttpParams()
-        .set('email', login.email)
-        .set('password', login.password);
-
-    return this.http.get(`${this.apiUrl}/Login`, { params });
+    return this.http.post(`${this.apiUrl}/Login`, login);
 }
 }
 

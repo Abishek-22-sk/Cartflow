@@ -1,6 +1,6 @@
 # CartFlow supermarket app
 
-CartFlow is a small-shop checkout and inventory app. The backend is ASP.NET Core/.NET 8 and the mobile client is Flutter for Android and iOS. The existing Angular client remains in `CartFlow\cartflowecommerce`; the new mobile client is `CartFlow\cartflow_mobile`.
+CartFlow is a small-shop checkout and inventory app. The backend is ASP.NET Core/.NET 8, PostgreSQL, and the mobile client is Flutter for Android and iOS. The existing shop-owner workflow remains in `CartFlow\cartflow_mobile`; e-commerce customer flows will be added to that app module by module.
 
 ## What it does
 
@@ -41,6 +41,31 @@ flutter run --dart-define=API_BASE_URL=http://10.0.2.2:5000/api/store/data
 For a physical phone, set `API_BASE_URL` to an address reachable from the phone. For production, use HTTPS and a deployed API URL. The Android emulator's local HTTP endpoint is for development only.
 
 The API reads/writes the Drive file at `GET`/`PUT /api/store/data`. Requests require the Google access token in the `Authorization: Bearer <token>` header.
+
+## E-commerce foundation
+
+The existing backend is being extended in confirmed modules toward the e-commerce requirements. The database plan and module order are documented in [docs/database-design.md](./docs/database-design.md). The PostgreSQL connection defaults to `localhost:5432`, database `cart_flow`. Set `ConnectionStrings__DefaultConnection` to include your local PostgreSQL username and password; do not commit credentials.
+
+For a local PowerShell session, configure credentials without putting them in source control:
+
+```powershell
+$env:ConnectionStrings__DefaultConnection = "Host=localhost;Port=5432;Database=cart_flow;Username=postgres;Password=<your-local-password>"
+```
+
+The current database migration includes a development administrator:
+
+- **Email:** `admin@cartflow.com`
+- **Password:** `Admin@123`
+- **Login API:** `POST /api/controller/Login` with JSON `{"email":"admin@cartflow.com","password":"Admin@123"}`
+
+Restore the pinned EF Core 8 CLI and apply the PostgreSQL migrations to an empty `cart_flow` database:
+
+```powershell
+dotnet tool restore
+dotnet tool run dotnet-ef -- database update --project CartFlow\CartFlow.csproj
+```
+
+If your `cart_flow` database already contains tables or data, do not apply the new baseline until it has been checked and backed up. Then run the API as shown above. Change the seeded password before production use. Catalog and coupon sample rows will be added with their respective modules.
 
 ## Validate
 

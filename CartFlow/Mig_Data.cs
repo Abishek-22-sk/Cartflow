@@ -1,6 +1,5 @@
 ﻿using CartFlow.Enums;
 using CartFlow.Model;
-using CartFlow.Service;
 
 namespace CartFlow
 {
@@ -51,7 +50,7 @@ namespace CartFlow
                     LastName = "Admin",
                     Email = "admin@cartflow.com",
                     PhoneNumber = "9655858686",
-                    PassWord = UserService.PasswordHasing("Admin@123"),
+                    PassWord = "AQAAAAIAAYagAAAAEI/WYSDceK790r1g7ceyRMvo1NMC5CE34VmLUXsY5XVT7iOi92SLT5ls2cREFWhxBQ==",
                     PredefinedUserTypeId = (long)PredefinedUserTypes.Admin,
                     IsActive = true,
                     IsDeleted = false,

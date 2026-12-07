@@ -1,7 +1,6 @@
 ﻿using CartFlow.Model;
 using CartFlow.Service;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CartFlow.Controllers
@@ -17,10 +16,9 @@ namespace CartFlow.Controllers
             this.authService = authService;
         }
 
-        [Route("Login")]
         [AllowAnonymous]
-        [HttpPost]
-        public async Task<ActionResult<Login>> Login(Login model)
+        [HttpPost("Login")]
+        public async Task<ActionResult<Login>> Login([FromBody] Login model)
         {
             var result = await authService.LoginAsync(model);
 
