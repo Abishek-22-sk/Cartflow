@@ -16,9 +16,11 @@ The app requests the `drive.file` scope, which limits access to files created or
 
 1. In Google Cloud Console, create a project, enable the Google Drive API, and configure the OAuth consent screen.
 2. Create OAuth client credentials for the mobile platforms you will run:
-   - **Android:** register the app's package name (`com.example.cartflow_mobile` by default) and the debug/release signing SHA-1 fingerprints.
+   - **Android:** register the app's package name (`com.example.cartflow_mobile` by default) and the debug/release signing SHA-1 fingerprints. The matching `google-services.json` must include both the Android OAuth client and a web OAuth client; the Android build applies the Google Services Gradle plugin to load it.
    - **iOS:** create an iOS OAuth client for the bundle ID, then add its client ID and reversed client ID URL scheme to `ios/Runner/Info.plist` as required by `google_sign_in`.
 3. Use the same Google account that owns the shop's Drive data when connecting from CartFlow. The app creates its JSON data file in that account's Drive root on the first save.
+
+For Google OAuth consent settings, add every tester as a test user while the app is in Testing. To allow general public sign-in, configure the consent screen for External users and publish/verify the app as required by Google. Each signed-in Google account accesses a separate `CartFlow-Shop-Data.json` in that account's Drive; do not share one account if each shop needs separate records.
 
 Keep OAuth client configuration out of source control if it contains private credentials. OAuth client IDs are public identifiers, but never commit client secrets or access tokens.
 
@@ -38,7 +40,7 @@ flutter pub get
 flutter run --dart-define=API_BASE_URL=http://10.0.2.2:5000/api/store/data
 ```
 
-For a physical phone, set `API_BASE_URL` to an address reachable from the phone. For production, use HTTPS and a deployed API URL. The Android emulator's local HTTP endpoint is for development only.
+For a physical phone, connect the phone and computer to the same Wi-Fi, find the computer's IPv4 address with `ipconfig`, and replace `10.0.2.2` with that address (for example, `http://192.168.1.20:5000/api/store/data`). Allow incoming TCP port 5000 through Windows Firewall if prompted. The Android debug build allows local HTTP for development; for production, use HTTPS and a deployed API URL.
 
 The API reads/writes the Drive file at `GET`/`PUT /api/store/data`. Requests require the Google access token in the `Authorization: Bearer <token>` header.
 

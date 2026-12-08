@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "573076051994",
+    "project_id": "cartflow-47063",
+    "storage_bucket": "cartflow-47063.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:573076051994:android:305f2c8ed4e200fb8e59a3",
+        "android_client_info": {
+          "package_name": "com.example.cartflow_mobile"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "573076051994-s9gesvjeumvaqk127p0o17a9hrv7q26j.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.cartflow_mobile",
+            "certificate_hash": "c0b531540b8332a91400a706cb1664488d35454d"
+          }
+        },
+        {
+          "client_id": "573076051994-9157vnqupbpnvsh7t0ffnithm5t5t1bf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4WQG2hhyXCXZAXk64JsOZphuvp_lhew8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "573076051994-9157vnqupbpnvsh7t0ffnithm5t5t1bf.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

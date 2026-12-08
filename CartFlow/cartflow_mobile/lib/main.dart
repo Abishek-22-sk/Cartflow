@@ -311,6 +311,7 @@ class _ShopHomeState extends State<ShopHome> {
   String _friendlyError(Object error) {
     if (error is StoreApiException) return error.message;
     if (error is StateError) return error.message;
+    if (error is TimeoutException) return _api.connectionHint;
     return 'Could not complete the request: $error';
   }
 

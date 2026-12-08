@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:async';
 
 import 'package:http/http.dart' as http;
 
@@ -58,6 +59,11 @@ class StoreApi {
     }
     throw StoreApiException(message);
   }
+
+  String get connectionHint =>
+      'Could not reach the CartFlow API at $_storeUrl. '
+      'For a physical phone, use your computer’s Wi-Fi IPv4 address and '
+      'make sure both devices are on the same network.';
 }
 
 class StoreApiException implements Exception {
